@@ -1,0 +1,29 @@
+{
+  "name": "theme-deck",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Turn the supplier 'Reference for image' PDF and the SKU Excel into a drag-and-drop PowerPoint per theme. Runs entirely in the browser.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "deck": "tsx scripts/build-deck.ts",
+    "inspect": "tsx scripts/inspect-pdf.ts"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "jszip": "^3.10.2",
+    "pdfjs-dist": "^6.5.438",
+    "pptxgenjs": "^4.0.1"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^7.3.8",
+    "vitest": "^3.2.7"
+  }
+}

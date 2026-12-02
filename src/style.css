@@ -1,0 +1,381 @@
+:root {
+  --bg: #f6f6f4;
+  --card: #ffffff;
+  --ink: #161616;
+  --muted: #6b6b6b;
+  --line: #e4e4e0;
+  --soft: #f1f1ee;
+  --accent: #111111;
+  --ok: #2f7d4f;
+  --warn: #be3c28;
+  --info: #6b5a2e;
+  --radius: 14px;
+  --serif: Cambria, Georgia, 'Times New Roman', serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 20px 56px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+h1 {
+  font: 400 40px/1.1 var(--serif);
+  letter-spacing: 0.01em;
+  margin: 0 0 6px;
+}
+
+.lede {
+  margin: 0;
+  color: var(--muted);
+  max-width: 560px;
+}
+
+.privacy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 16px;
+  transition: opacity 0.2s;
+}
+
+.card[data-disabled='true'] {
+  opacity: 0.55;
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 17px/1.3 var(--sans);
+  margin: 0 0 16px;
+}
+
+.step {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 28px 16px;
+  border: 1.5px dashed #c9c9c3;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--muted);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.drop strong {
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.drop:hover,
+.drop.over {
+  border-color: var(--accent);
+  background: #ecece8;
+}
+
+.drop:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.file-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.file {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.file .kind {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: center;
+  padding: 3px 0;
+  border-radius: 6px;
+  background: var(--soft);
+  color: var(--muted);
+}
+
+.file .name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.file .state {
+  color: var(--muted);
+  font-size: 13px;
+  text-align: right;
+}
+
+.file.ok .kind {
+  background: #e3f1e8;
+  color: var(--ok);
+}
+
+.file.ok .state {
+  color: var(--ok);
+}
+
+.file.working .state::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -1px;
+  animation: spin 0.8s linear infinite;
+}
+
+.file.error .state {
+  color: var(--warn);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px 20px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+select {
+  min-width: 220px;
+  font: 15px var(--sans);
+  color: var(--ink);
+  padding: 9px 12px;
+  border: 1px solid #cfcfca;
+  border-radius: 9px;
+  background: #fff;
+}
+
+#theme {
+  min-width: 340px;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  font-size: 14px;
+}
+
+.summary {
+  margin: 18px 0 12px;
+  color: var(--muted);
+  min-height: 1.5em;
+}
+
+.preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.piece {
+  position: relative;
+  margin: 0;
+}
+
+.piece img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+}
+
+.badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--warn);
+}
+
+.badge.info {
+  background: var(--info);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+button {
+  font: 600 15px var(--sans);
+  padding: 11px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 1px solid var(--accent);
+}
+
+button.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+button.secondary {
+  background: #fff;
+  color: var(--accent);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.hint {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 4px 4px 16px;
+  color: var(--muted);
+}
+
+.status.error {
+  color: var(--warn);
+}
+
+.status.ok {
+  color: var(--ok);
+}
+
+footer {
+  color: var(--muted);
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+
+@media (max-width: 640px) {
+  h1 {
+    font-size: 32px;
+  }
+  .card {
+    padding: 18px 16px;
+  }
+  select,
+  #theme {
+    min-width: 0;
+    width: 100%;
+  }
+  .field {
+    width: 100%;
+  }
+  .file {
+    grid-template-columns: 44px 1fr;
+  }
+  .file .state {
+    grid-column: 2;
+    text-align: left;
+  }
+}

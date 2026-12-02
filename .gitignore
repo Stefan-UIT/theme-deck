@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.claude/settings.local.json
+
+# Never commit real supplier or company files: this repository may be public.
+*.pdf
+*.xlsx
+*.xls
+*.xlsm
+*.pptx
+*.zip
+samples/
