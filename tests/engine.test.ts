@@ -130,6 +130,14 @@ describe('PDF card layout', () => {
   });
 });
 
+describe('unreadable files', () => {
+  it('explains an Excel file that cannot be opened', async () => {
+    const ExcelJS = (await import('exceljs')).default;
+    const { readSkus } = await import('../src/engine/excel');
+    await expect(readSkus(ExcelJS, new TextEncoder().encode('not an excel file'))).rejects.toThrow(/can't be opened as an Excel workbook/);
+  });
+});
+
 describe('deck layout', () => {
   it('picks the grid with the biggest tiles', () => {
     const g = bestGrid(21, 12.63, 6.35);

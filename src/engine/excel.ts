@@ -112,7 +112,11 @@ function picturesByRow(wb: any, ws: any, pictureCol: number): Map<number, ImageB
 /** Read the SKU sheet ("SKUs", or the first sheet with the right header row). */
 export async function readSkus(ExcelJS: ExcelJSLib, data: ArrayBuffer | Uint8Array): Promise<SkuTable> {
   const wb = new ExcelJS.Workbook();
-  await wb.xlsx.load(data);
+  try {
+    await wb.xlsx.load(data);
+  } catch {
+    throw new Error("This file can't be opened as an Excel workbook. Open it in Excel, save it as .xlsx, and try again.");
+  }
   const preferred = wb.getWorksheet('SKUs');
   const sheets = preferred ? [preferred, ...wb.worksheets.filter((w: any) => w !== preferred)] : wb.worksheets;
   let ws: any = null;

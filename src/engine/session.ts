@@ -56,7 +56,14 @@ export class ThemeDeckSession {
   async loadPdf(bytes: Uint8Array, onProgress?: Progress): Promise<void> {
     await this.closePdf();
     const task = this.libs.pdfjs.getDocument({ data: bytes, verbosity: 0 });
-    const doc = await task.promise;
+    let doc: any;
+    try {
+      doc = await task.promise;
+    } catch (e: any) {
+      throw new Error(
+        e?.name === 'PasswordException' ? 'This PDF is password-protected. Use the PDF without a password.' : "This file can't be opened as a PDF.",
+      );
+    }
     doc.__task = task;
     const cards = await parsePdf(doc, this.libs.pdfjs.OPS, (p, n) => onProgress?.(`Reading PDF page ${p} of ${n}`, p, n));
     if (!cards.length) {
